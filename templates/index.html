@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML Prediction Form - Mall Customers</title>
+  <style>
+    body{font-family:Arial, sans-serif;background:#0f172a;color:#e5e7eb;margin:0;padding:0;display:flex;justify-content:center;align-items:center;height:100vh}
+    .card{background:#1e293b;padding:30px;border-radius:12px;box-shadow:0 0 20px rgba(0,0,0,0.4);width:360px}
+    h2{text-align:center;margin-top:0;margin-bottom:18px}
+    label{display:block;margin-top:10px;font-size:14px}
+    input,select{width:100%;padding:10px;margin-top:6px;border-radius:6px;border:none;background:#334155;color:#e5e7eb}
+    button{margin-top:18px;width:100%;padding:12px;background:#06b6d4;border:none;color:#0f172a;font-weight:700;border-radius:8px;font-size:15px;cursor:pointer}
+    button:hover{background:#0891b2}
+    #result{margin-top:18px;text-align:center;font-weight:700;font-size:18px;color:#22d3ee}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Predict Customer Segment</h2>
+
+    <label>Gender</label>
+    <select id="gender">
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+
+    <label>Age</label>
+    <input type="number" id="age" placeholder="Enter Age" />
+
+    <label>Annual Income (k$)</label>
+    <input type="number" id="income" placeholder="Example: 65" />
+
+    <label>Spending Score (1-100)</label>
+    <input type="number" id="score" placeholder="Example: 72" />
+
+    <button onclick="predict()">Predict Segment</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function predict(){
+      const gender = document.getElementById('gender').value;
+      const age = parseFloat(document.getElementById('age').value);
+      const income = parseFloat(document.getElementById('income').value);
+      const score = parseFloat(document.getElementById('score').value);
+
+      if(!age || !income || !score){
+        document.getElementById('result').innerText = 'Please fill all fields';
+        return;
+      }
+
+      // Placeholder prediction (replace with real model API or formula)
+      let segment = '';
+      if(score > 70 && income > 50) segment = 'Premium High-Value Customer';
+      else if(score < 40 && income > 60) segment = 'High Income - Low Engagement';
+      else if(score > 50 && income < 40) segment = 'Budget Loyal Shopper';
+      else segment = 'General Customer';
+
+      document.getElementById('result').innerText = 'Predicted Segment: ' + segment;
+    }
+  </script>
+</body>
+</html>
